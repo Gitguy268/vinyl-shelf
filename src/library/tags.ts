@@ -1,4 +1,4 @@
-import { guessFromPath } from './group';
+import { TagRep } from './tag-rep.mjs';
 import type { TrackInfo } from './types';
 
 /** music-metadata loads on first use: a shelf from the cache never needs it. */
@@ -47,7 +47,7 @@ export async function readTags(
   timeoutMs = TIMEOUT_MS,
   buffered = false,
 ): Promise<TrackInfo> {
-  const guess = guessFromPath(path);
+  const guess = TagRep.repair(path);
   const base: TrackInfo = {
     path,
     size: file.size,
@@ -56,9 +56,9 @@ export async function readTags(
     artist: guess.artist,
     albumArtist: '',
     album: guess.album,
-    trackNo: guess.trackNo,
-    discNo: guess.discNo,
-    year: null,
+    trackNo: guess.track,
+    discNo: guess.disc,
+    year: guess.year,
     genre: '',
     durationSec: null,
     compilation: false,
@@ -76,18 +76,22 @@ export async function readTags(
       : parseBlob(file, options);
     const meta = await withTimeout(parse, timeoutMs);
     const c = meta.common;
-    const year = c.year ?? (c.date ? Number.parseInt(c.date, 10) : NaN);
+    const fixed = TagRep.repair({
+      ...c,
+      artist: clean(c.artist) || c.artists?.[0],
+      albumArtist: c.albumArtist,
+    });
     return {
       ...base,
-      title: clean(c.title) || base.title,
-      artist: clean(c.artist) || clean(c.artists?.[0]) || base.artist,
-      albumArtist: clean(c.albumartist),
-      // An untagged album must not fall back to the folder guess here: group.ts does that per folder.
-      album: clean(c.album),
-      trackNo: c.track?.no ?? base.trackNo,
-      discNo: c.disk?.no ?? base.discNo,
-      year: Number.isFinite(year) && year > 0 ? year : null,
-      genre: clean(c.genre?.[0]),
+      title: fixed.title || base.title,
+      artist: fixed.artist || base.artist,
+      albumArtist: fixed.albumArtist,
+      // Preserve per-folder grouping when the embedded album is missing.
+      album: fixed.album,
+      trackNo: fixed.track ?? base.trackNo,
+      discNo: fixed.disc ?? base.discNo,
+      year: fixed.year ?? base.year,
+      genre: fixed.genre,
       durationSec:
         meta.format.duration && Number.isFinite(meta.format.duration) ? meta.format.duration : null,
       compilation: c.compilation === true,

@@ -1,3 +1,4 @@
+import { TagRep } from './tag-rep.mjs';
 import { baseName, dirName, pickCover } from './files';
 import type { Album, ImageInfo, SortKey, TrackInfo } from './types';
 
@@ -9,51 +10,8 @@ export function guessFromPath(path: string): {
   trackNo: number | null;
   discNo: number | null;
 } {
-  const name = baseName(path).replace(/\.[^.]+$/, '');
-  const parts = path.split('/').slice(0, -1);
-  let album = parts.at(-1) ?? '';
-  let artist = parts.length >= 2 ? (parts.at(-2) ?? '') : '';
-  let discNo: number | null = null;
-  // "CD1", "Disc 2", "Disk 02": the album is one folder up.
-  const disc = /^(?:cd|dis[ck])\s*0*(\d{1,2})$/i.exec(album);
-  if (disc && parts.length >= 2) {
-    discNo = Number(disc[1]);
-    album = parts.at(-2) ?? '';
-    artist = parts.length >= 3 ? (parts.at(-3) ?? '') : '';
-  }
-  // "Artist - Album (1959)" or "Artist - Album" as one folder name.
-  const dashed = /^(.+?)\s+[-–—]\s+(.+)$/.exec(album);
-  if (dashed && !artist) {
-    artist = dashed[1]!;
-    album = dashed[2]!;
-  }
-  album = album.replace(/\s*[[(]\d{4}[\])]\s*$/, '').trim();
-  let title = name.replace(/_/g, ' ').trim();
-  let trackNo: number | null = null;
-  // "1-03 Title" (disc-track), "03 - Title", "03. Title", "03 Title"
-  const dt = /^(\d{1,2})[-.](\d{1,3})[\s._-]+(.+)$/.exec(title);
-  const t = /^(\d{1,3})(?:\s*[-.)]\s*|\s+)(.+)$/.exec(title);
-  if (dt) {
-    discNo ??= Number(dt[1]);
-    trackNo = Number(dt[2]);
-    title = dt[3]!;
-  } else if (t && Number(t[1]) < 200) {
-    trackNo = Number(t[1]);
-    title = t[2]!;
-  }
-  // "Artist - Title" left in the file name.
-  const at = /^(.+?)\s+[-–—]\s+(.+)$/.exec(title);
-  if (at && (!artist || at[1]!.toLowerCase() === artist.toLowerCase())) {
-    artist ||= at[1]!;
-    title = at[2]!;
-  }
-  return {
-    title: title.trim() || name,
-    artist: artist.trim(),
-    album: album.trim(),
-    trackNo,
-    discNo,
-  };
+  const r = TagRep.repair(path);
+  return { title: r.title, artist: r.artist, album: r.album, trackNo: r.track, discNo: r.disc };
 }
 
 const LIGATURES: Record<string, string> = {
