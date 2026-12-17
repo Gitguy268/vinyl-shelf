@@ -663,6 +663,7 @@ export class App {
       byId<HTMLInputElement>('dividers').checked = this.dividers;
       byId<HTMLInputElement>('daylight').checked = document.body.dataset.light === 'day';
       byId<HTMLInputElement>('quality').checked = prefs.get<string>('quality', '') === 'low';
+      byId<HTMLInputElement>('upscale').checked = prefs.get('upscale', false);
       this.updateFolderInfo();
       dialog.showModal();
     });
@@ -694,6 +695,9 @@ export class App {
       announce('Reload the page to change the graphics.');
       byId('folder-info').textContent = 'Reload the page to change the graphics.';
     });
+    byId<HTMLInputElement>('upscale').addEventListener('change', (e) =>
+      prefs.set('upscale', (e.target as HTMLInputElement).checked),
+    );
     byId('rescan').addEventListener('click', () => {
       dialog.close();
       void this.openFolder();

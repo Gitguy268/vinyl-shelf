@@ -6,6 +6,12 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Sharpen small covers (settings, off by default): covers under 512 px are upscaled 4× with
+  LvW-CoverSR on WebGPU before their thumbnail is made, so the shelf and the players get a sharp
+  cover. The model and onnxruntime-web download once when it is on.
+
 ## [0.1.0] - 2026-11-19
 
 First version.
