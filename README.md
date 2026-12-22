@@ -15,10 +15,7 @@ A 3D record shelf over your music folder. Pull out an album and it plays on a vi
 
 </div>
 
-<!-- live-links -->
-
 **Live:** [gitguy268.github.io/vinyl-shelf](https://gitguy268.github.io/vinyl-shelf/) · [gitguy268-vinyl-shelf.vercel.app](https://gitguy268-vinyl-shelf.vercel.app)
-<!-- /live-links -->
 
 ## What it does
 
@@ -46,8 +43,6 @@ Each player is its own project. The shelf opens it with `?shelf` and hands it on
 | [8-bit Turntable and Chiptune Stage](https://github.com/Gitguy268/8bit-player) | Two chunky pixel players.                                                     |
 | Your own                                                                       | Any page that speaks vinyl-shelf/1: type its address in Players and settings. |
 
-<!-- run-steps:start -->
-
 ## Run it locally, step by step
 
 1. **Use it without installing anything:** download `vinyl-shelf-web.zip` from the [latest release](https://github.com/Gitguy268/vinyl-shelf/releases/tag/latest), unzip it, and double-click `index.html`. The whole app is that one file.
@@ -63,8 +58,6 @@ Each player is its own project. The shelf opens it with `?shelf` and hands it on
    `npm start` builds `dist/index.html` and opens it at `http://localhost:4291`.
 
 3. **Optional: try it without music** by adding `?demo` to the address: a shelf of 150 made-up records with short synthesized tunes.
-
-<!-- run-steps:end -->
 
 ## Using it
 
