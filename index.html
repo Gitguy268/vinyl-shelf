@@ -319,6 +319,11 @@
           <label class="check"
             ><input id="quality" type="checkbox" /> Lighter graphics (for older computers)</label
           >
+          <label class="check"
+            ><input id="upscale" type="checkbox" /> Sharpen small covers with LvW-CoverSR (WebGPU;
+            downloads a 1 MB model from Hugging Face and the ONNX runtime from jsDelivr once).
+            Covers read after you turn it on are sharpened.</label
+          >
           <p id="folder-info" class="fine"></p>
           <div class="row">
             <button id="rescan" class="ghost" type="button">Read the folder again</button>

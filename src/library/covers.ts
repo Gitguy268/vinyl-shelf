@@ -2,6 +2,7 @@ import { coverColours } from '../art/colour';
 import { canvas, ctx2d, drawCover, toBlob } from '../art/draw';
 import { generatedCover } from '../art/generate';
 import type { CoverRecord } from './store';
+import { upscaleCover } from './upscale';
 import type { Album } from './types';
 
 export const THUMB = 512;
@@ -21,7 +22,7 @@ export async function coverFromImage(
 ): Promise<CoverRecord> {
   const c = canvas(THUMB, THUMB);
   const g = ctx2d(c);
-  drawCover(g, img, 0, 0, THUMB);
+  drawCover(g, (source !== 'made' && (await upscaleCover(img))) || img, 0, 0, THUMB);
   const small = canvas(32, 32);
   const sg = ctx2d(small);
   sg.drawImage(c, 0, 0, 32, 32);
