@@ -81,13 +81,13 @@ export async function readTags(
       ...base,
       title: clean(c.title) || base.title,
       artist: clean(c.artist) || clean(c.artists?.[0]) || base.artist,
-      albumArtist: clean(c.albumartist),
+      albumArtist: clean(c.albumArtist),
       // An untagged album must not fall back to the folder guess here: group.ts does that per folder.
       album: clean(c.album),
-      trackNo: c.track?.no ?? base.trackNo,
-      discNo: c.disk?.no ?? base.discNo,
+      trackNo: c.trackNumber ?? base.trackNo,
+      discNo: c.discNumber ?? base.discNo,
       year: Number.isFinite(year) && year > 0 ? year : null,
-      genre: clean(c.genre?.[0]),
+      genre: clean(c.genres?.[0]),
       durationSec:
         meta.format.duration && Number.isFinite(meta.format.duration) ? meta.format.duration : null,
       compilation: c.compilation === true,

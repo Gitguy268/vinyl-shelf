@@ -169,13 +169,13 @@ export class Library {
     if (busy.signal.aborted) return;
     for (const p of r.fresh) files.set(p.path, p.file);
     this.tracks = known;
-    this.files = files;
-    for (const img of contents.images) this.files.set(img.path, img.file);
+    for (const img of contents.images) files.set(img.path, img.file);
     this.images = contents.images.map((img) => ({ path: img.path, size: img.file.size }));
     this.folderName = contents.name;
     // Keep the index before saying the scan is done: a reload right after must find it.
     await this.store.saveIndex([...this.tracks.values()], this.images);
     await this.store.set('folderName', this.folderName);
+    this.files = files; // makes linked true, so only after the index is kept
     this.busy = null;
     this.events.emit('progress', null);
     this.regroup();
