@@ -8,14 +8,13 @@ scripts/notice.mjs from what the build actually bundles.
 
 - @borewit/text-codec 0.2.3 — MIT — Borewit
 - @fontsource-variable/inter 5.3.0 — OFL-1.1 — Google Inc.
-- content-type 3.1.1 — MIT — Douglas Christopher Wilson
 - debug 4.4.3 — MIT — Josh Junon
 - idb 8.0.4 — ISC — Jake Archibald
 - ieee754 1.2.1 — BSD-3-Clause — Feross Aboukhadijeh
 - media-typer 2.0.0 — MIT — Douglas Christopher Wilson
 - ms 2.1.3 — MIT
-- music-metadata 13.0.3 — MIT — Borewit
-- strtok3 10.8.0 — MIT — Borewit
+- music-metadata 13.5.1 — MIT — Borewit
+- strtok3 10.9.0 — MIT — Borewit
 - three 0.187.0 — MIT — mrdoob
 - token-types 6.2.0 — MIT — Borewit
 - win-guid 0.2.1 — MIT — Borewit
@@ -140,31 +139,6 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-──── content-type 3.1.1 ────
-
-(The MIT License)
-
-Copyright (c) 2015 Douglas Christopher Wilson
-
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of this software and associated documentation files (the
-'Software'), to deal in the Software without restriction, including
-without limitation the rights to use, copy, modify, merge, publish,
-distribute, sublicense, and/or sell copies of the Software, and to
-permit persons to whom the Software is furnished to do so, subject to
-the following conditions:
-
-The above copyright notice and this permission notice shall be
-included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
-TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
-SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 ──── debug 4.4.3 ────
 
 (The MIT License)
@@ -259,7 +233,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-──── music-metadata 13.0.3 ────
+──── music-metadata 13.5.1 ────
 
 The MIT License (MIT)
 
@@ -271,7 +245,7 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-──── strtok3 10.8.0 ────
+──── strtok3 10.9.0 ────
 
 MIT License
 
